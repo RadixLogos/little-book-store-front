@@ -50,7 +50,7 @@ export class ClientSelector {
 
   loadClients() {
     if(this.clientFilter != null){
-      this.client = this.clientFilter;
+      this.client.name = this.clientFilter.name;
     }
     this.clientService.getClients(this.client,this.currentPage,12).subscribe({
       next: (response : any) => {

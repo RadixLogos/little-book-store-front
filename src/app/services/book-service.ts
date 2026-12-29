@@ -34,8 +34,8 @@ updateBook(book: Book){
     return this.http.post(this.apiUrl+"buy-orders",buyOrder, {observe: 'response'});
   }
 
-  getAllBuyOrders(){
-    return this.http.get<BuyOrderResponse[]>(`${this.apiUrl}buy-orders?sort=orderDate,desc`);
+  getAllBuyOrders(currentPage: number, size: number){
+    return this.http.get<BuyOrderResponse[]>(`${this.apiUrl}buy-orders?sort=orderDate,desc&page=${currentPage}&size=${size}`);
   }
 
   updateBuyOrder(buyOrder: BuyOrderRequest){

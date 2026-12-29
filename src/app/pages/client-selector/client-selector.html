@@ -25,6 +25,7 @@
               placeholder="Digite o nome..."
             />
           </div>
+          </div>
         <div class="card-body">
           <div class="table-responsive">
             <table class="table table-hover">
@@ -60,27 +61,29 @@
                 </tr>
               </tbody>
             </table>
+            </div>
+            </div>
+            <div class="card-body">
+              <button
+                (click)="backPage()"
+                [disabled]="currentPage === 0">
+                Anterior
+              </button>
+
+          <span>
+          Página {{ currentPage + 1 }}
+          de
+          {{ totalPages }}
+          </span>
+
           <button
-  (click)="backPage()"
-  [disabled]="currentPage === 0">
+            (click)="nextPage()"
+            [disabled]="currentPage >= totalPages - 1">
 
-  Anterior
-  </button>
+            Próxima
 
-  <span>
-  Página {{ currentPage + 1 }}
-  de
-  {{ totalPages }}
-  </span>
-
-  <button
-    (click)="nextPage()"
-    [disabled]="currentPage >= totalPages - 1">
-
-    Próxima
-
-  </button>
-          </div>
+          </button>
+            </div>
 
           <div *ngIf="clients.length === 0" class="alert alert-info">
             Nenhum cliente disponível. Cadastre um novo cliente para continuar.
@@ -164,7 +167,6 @@
       </div>
     </div>
   </div>
-</div>
 
       <app-sell-component 
         *ngIf="activeScreen === 'sell'"

@@ -35,8 +35,9 @@ export class BuyOrdersComponent implements OnInit {
   
   clientList: Client[] = [];
   client: Client = {} as Client;
-  currentPage: number = 0;
-  totalPage: number = 0;
+  currentPage: number = 0 ;
+  totalPages: number = 0;
+  
   isLoading = true;
   visibleReceiptId: number | null = null;
   editingOrderId: number | null = null;
@@ -56,7 +57,7 @@ export class BuyOrdersComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadBuyOrders();
-    this.loadClients();
+    // this.loadClients();
   }
 
   loadBuyOrders(): void {
@@ -71,7 +72,7 @@ export class BuyOrdersComponent implements OnInit {
 
     }, 10000);
 
-    this.bookService.getAllBuyOrders().subscribe({
+    this.bookService.getAllBuyOrders(this.currentPage,12).subscribe({
 
       next: (response: any) => {
 
@@ -82,7 +83,9 @@ export class BuyOrdersComponent implements OnInit {
         this.buyOrders = response.content || response;
 
         this.isLoading = false;
-
+        
+        this.totalPages = response.totalPages;
+        
         this.cdr.detectChanges();
       },
 
@@ -236,6 +239,21 @@ toggleReceipt(id: number): void {
   this.visibleReceiptId =
     this.visibleReceiptId === id ? null : id;
 }
+
+nextPage(){
+  if(this.currentPage <= this.totalPages -1){
+    this.currentPage++;
+    this.loadBuyOrders();
+  }
+}
+
+
+backPage(){
+   if(this.currentPage > 0){
+    this.currentPage--;
+    this.loadBuyOrders();
+  } 
+  }
 
 }
 

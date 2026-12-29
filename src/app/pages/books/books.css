@@ -1,15 +1,44 @@
 
+/* Container principal */
+.catalog-container {
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* Cabeçalho */
+.catalog-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+}
+
+.fsspx-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Imagens dos livros */
 .image-container {
   position: relative;
   overflow: hidden;
   height: 250px;
+  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .image-container img {
-  transition: filter 0.3s ease, opacity 0.3s ease;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  cursor: pointer;
+  transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
 .badge-overlay {
@@ -19,14 +48,32 @@
   transform: translate(-50%, -50%);
 }
 
+/* Cards */
 .card.unavailable {
   opacity: 0.9;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.editor-name {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .card-text {
   margin-bottom: 0.5rem;
 }
 
+.book-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Filtros */
 .form-select {
   border-radius: 0.25rem;
 }
@@ -36,6 +83,7 @@
   margin-bottom: 0.5rem;
 }
 
+/* Tabelas, caso sejam utilizadas em outras telas */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -47,44 +95,133 @@ th, td {
   border-bottom: 1px solid #ccc;
 }
 
-th {
-  text-align: left;
-}
-
-th:nth-child(1) { width: 10%; }
-th:nth-child(2) { width: 50%; }
-th:nth-child(3) { width: 20%; }
-th:nth-child(4) { width: 20%; }
-
 .book-image {
   width: 100px;
   height: 150px;
-  object-fit: cover;
+  object-fit: contain;
 }
 
-
-.image-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.8);
+/* Paginação */
+.pagination-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+/* Modal de imagem */
+.image-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 15px;
 }
 
 .image-modal-content {
-  max-width: 90%;
-  max-height: 90%;
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
   border-radius: 8px;
+}
+
+/* TABLETS */
+@media (max-width: 768px) {
+
+  .catalog-title {
+    font-size: 1.5rem;
+  }
+
+  .image-container {
+    height: 210px;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+}
+
+/* CELULARES */
+@media (max-width: 576px) {
+
+  .catalog-container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .catalog-title {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    gap: 6px;
+  }
 
   .fsspx-icon {
-  width: 3px !important;
-  height: 3px !important;
-  margin-left: 10px;
-  vertical-align: middle;
+    width: 30px;
+    height: 30px;
+  }
+
+  .image-container {
+    height: 170px;
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+  }
+
+  .editor-name {
+    font-size: 0.85rem;
+  }
+
+  .card-body {
+    padding: 10px;
+  }
+
+  .card-text {
+    font-size: 0.85rem;
+  }
+
+  .book-actions .btn {
+    font-size: 0.8rem;
+    padding: 7px 4px;
+  }
+
+  .pagination-container {
+    gap: 8px;
+  }
+
+  .pagination-container button {
+    font-size: 0.85rem;
+    padding: 7px 10px;
+  }
+
+  .pagination-container span {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
 }
+
+/* CELULARES MUITO ESTREITOS */
+@media (max-width: 360px) {
+
+  .image-container {
+    height: 140px;
+  }
+
+  .catalog-title {
+    font-size: 1.1rem;
+  }
+
 }
