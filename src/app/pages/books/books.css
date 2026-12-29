@@ -80,4 +80,11 @@ th:nth-child(4) { width: 20%; }
   max-width: 90%;
   max-height: 90%;
   border-radius: 8px;
+
+  .fsspx-icon {
+  width: 3px !important;
+  height: 3px !important;
+  margin-left: 10px;
+  vertical-align: middle;
+}
 }

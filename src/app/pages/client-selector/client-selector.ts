@@ -35,6 +35,9 @@ export class ClientSelector {
   activeScreen: string = '';
   client: Client = {} as Client;
 
+  //Filtros
+  clientFilter: Client = {} as Client;
+  
   totalPages : number = 0;
   currentPage: number = 0;
 
@@ -46,6 +49,9 @@ export class ClientSelector {
   }
 
   loadClients() {
+    if(this.clientFilter != null){
+      this.client = this.clientFilter;
+    }
     this.clientService.getClients(this.client,this.currentPage,12).subscribe({
       next: (response : any) => {
         this.zone.run(() => {
@@ -64,6 +70,9 @@ export class ClientSelector {
     });
   }
 
+  filterChange(){
+      this.loadClients();
+  }
 
   noClientSelected() {
     this.selectedClientId = -1 // -1 para indicar que nenhum cliente foi selecionado
